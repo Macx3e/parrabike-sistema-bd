@@ -1,2 +1,3 @@
-# parrabike-sistema-bd
-Prototipo de Sistema de Información y Base de Datos Relacional (3FN) para la gestión de taller, inventario y ventas de ParraBike. Proyecto Bases de Datos ULS (Hitos 3 y 4).
+ParraBike — Sistema de Gestión de Taller e Inventario
+
+Prototipo funcional de sistema de información desarrollado en Python 3 (sqlite3 + matplotlib) sobre un modelo relacional normalizado en Tercera Forma Normal (3FN) compuesto por 16 entidades. Permite administrar el catálogo de repuestos mediante operaciones CRUD, ejecutar consultas operativas y analíticas sobre órdenes de trabajo, bicicletas y ventas, y generar reportes gráficos para la toma de decisiones en el taller.
