@@ -141,6 +141,7 @@ def menu_consultas():
             imprimir_tabla(cur, cur.fetchall())
 
         elif op == "3":
+            metodo = input("Ingrese método de pago a filtrar (Efectivo/Débito/Crédito/Transferencia): ").strip()
             cur.execute("""
                 SELECT v.id_venta AS ID_Venta, v.fecha_venta AS Fecha,
                        c.nombre || ' ' || c.apellido AS Cliente,
@@ -148,8 +149,9 @@ def menu_consultas():
                 FROM venta v
                 JOIN cliente c ON v.id_cliente = c.id_cliente
                 JOIN metodo_pago mp ON v.id_metodo_pago = mp.id_metodo_pago
+                WHERE LOWER(mp.nombre_metodo) = LOWER(?)
                 ORDER BY v.fecha_venta DESC;
-            """)
+            """, (metodo,))
             imprimir_tabla(cur, cur.fetchall())
 
         elif op == "4":
